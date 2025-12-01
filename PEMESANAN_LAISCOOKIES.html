@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAIS' COOKIES - Pemesanan Online</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 {
+            color: #8B4513; /* Warna cokelat untuk tema cookies */
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.2em;
+            font-weight: normal;
+        }
+        .menu-item {
+            margin-bottom: 15px;
+        }
+        .menu-item label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .menu-item select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; 
+        }
+        .order-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #25D366; /* Warna hijau WhatsApp */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+        .order-button:hover {
+            background-color: #1DA851;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>LAIS' COOKIES</h1>
+    <h2>Formulir Pemesanan Online</h2>
+
+    <div class="menu-item">
+        <label for="menu1">Coklat Kacang Almond</label>
+        <select id="menu1">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+    </div>
+
+    <div class="menu-item">
+        <label for="menu2">Coklat Kacang Mede</label>
+        <select id="menu2">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+    </div>
+
+    <div class="menu-item">
+        <label for="menu3">Kastengel</label>
+        <select id="menu3">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+    </div>
+
+    <div class="menu-item">
+        <label for="menu4">Sagu Keju</label>
+        <select id="menu4">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+    </div>
+
+    <div class="menu-item">
+        <label for="menu5">Nastar</label>
+        <select id="menu5">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+    </div>
+
+    <button class="order-button" onclick="kirimPesanWhatsApp()">
+        PESAN SEKARANG
+    </button>
+</div>
+
+<script>
+    function kirimPesanWhatsApp() {
+        // *******************************************************************
+        // NOMOR WHATSAPP ANDA SUDAH DIMASUKKAN (6281219110092)
+        const nomorWhatsApp = "6281319110092"; 
+        // *******************************************************************
+
+        // 2. Ambil nilai pesanan dari setiap menu
+        const pesanan = [
+            { nama: "Coklat Kacang Almond", jumlah: document.getElementById("menu1").value },
+            { nama: "Coklat Kacang Mede", jumlah: document.getElementById("menu2").value },
+            { nama: "Kastengel", jumlah: document.getElementById("menu3").value },
+            { nama: "Sagu Keju", jumlah: document.getElementById("menu4").value },
+            { nama: "Nastar", jumlah: document.getElementById("menu5").value }
+        ];
+
+        // 3. Buat teks pesan
+        let teksPesan = `Halo, saya ingin memesan kue kering dari LAIS' COOKIES:\n\n`;
+        let totalItemDipesan = 0;
+
+        pesanan.forEach(item => {
+            const jumlah = parseInt(item.jumlah);
+            if (jumlah > 0) {
+                teksPesan += `- ${jumlah} toples ${item.nama}\n`;
+                totalItemDipesan += jumlah;
+            }
+        });
+
+        // 4. Tambahkan catatan jika tidak ada item yang dipilih
+        if (totalItemDipesan === 0) {
+            alert("Silakan pilih minimal 1 toples kue kering sebelum memesan.");
+            return; // Hentikan fungsi jika tidak ada pesanan
+        }
+
+        teksPesan += "\nMohon infokan total harga dan detail pengiriman. Terima kasih.";
+        
+        // 5. Encode teks pesan agar aman di URL
+        const pesanTerkode = encodeURIComponent(teksPesan);
+
+        // 6. Buat link WhatsApp
+        const urlWhatsApp = `https://wa.me/${nomorWhatsApp}?text=${pesanTerkode}`;
+
+        // 7. Buka link WhatsApp
+        window.open(urlWhatsApp, '_blank');
+    }
+</script>
+
+</body>
+</html>
